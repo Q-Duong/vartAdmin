@@ -174,21 +174,44 @@ class SupportController extends Controller
         $pdf->save($filePath);
     }
 
-    public function createCertificate($data, $no)
+    /**
+     * Tạo file PDF chứng nhận CME cho 1 đăng ký, trả về đường dẫn file.
+     * Hội nghị NVART (type 4) dùng mẫu 2026 riêng; các loại khác giữ mẫu cũ.
+     */
+    public function createCertificate($register, $no, $conferenceTypeId = null)
     {
-        // $title = $data->register_gender == 0 ? 'Ông' : 'Bà';
+        $member = $register->member;
+        $birthday = collect([$member->member_date, $member->member_month])
+            ->map(fn ($v) => str_pad((string) $v, 2, '0', STR_PAD_LEFT))
+            ->push($member->member_year)
+            ->implode('/');
+        $data = [
+            'no' => $no,
+            'name' => Str::upper($member->member_full_name),
+            'birthday' => $birthday,
+            'unit' => $member->member_work_unit,
+        ];
 
-        $pdf = Pdf::setOptions(['isRemoteEnabled' => true])->loadView('pdf.certificate.certificate', [
-            'no' => $no + 2549,
-            'name' => Str::upper($data->member->member_full_name),
-            'birthday' => $data->member->member_date . '/' . $data->member->member_month . '/' . $data->member->member_year,
-            'unit' => $data->member->member_work_unit,
-            // 'name' => $data->en_register_firstname . ' ' . $data->en_register_lastname,
-            // 'title' => $data->en_register_title,
-            "imgBackground" => parserImgPdf('defineTemplates/backGround/certificate-vart-2026.jpg')
-        ]);
-        $filePath = storage_path('app/public/certificate/' . $data->register_code . '-' . Str::upper($data->member->member_full_name) . '.pdf');
-        $pdf->save($filePath);
+        if ($conferenceTypeId == 4) {
+            $view = 'pdf.certificate.nvart';
+            $data['imgBackground'] = parserImgPdf('defineTemplates/backGround/certificate-nvart-2026.jpg');
+        } else {
+            $view = 'pdf.certificate.certificate';
+            $data['imgBackground'] = parserImgPdf('defineTemplates/backGround/certificate-vart-2026.jpg');
+        }
+
+        // Lưu ngoài thư mục public: public_html/storage trỏ vào storage/app/public nên file ở đó ai cũng tải được
+        $dir = storage_path('app/certificate');
+        if (!is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+        $filePath = $dir . '/' . $register->register_code . '.pdf';
+        Pdf::setOptions(['isRemoteEnabled' => true, 'chroot' => base_path()])
+            ->setPaper('a4')
+            ->loadView($view, $data)
+            ->save($filePath);
+
+        return $filePath;
     }
 
     public function sendMailReply(Request $request, $id)
@@ -267,67 +290,79 @@ class SupportController extends Controller
         return Redirect()->back()->with('success', __('alert.mail.successMessage'));
     }
 
+    /**
+     * Gửi chứng nhận CME bản mềm cho người đăng ký TRỰC TUYẾN + E-CME (trong nước).
+     * - Chỉ gửi cho người đã có số chứng nhận (certificate_no) và chưa gửi (certificate_sent_at null).
+     * - Mỗi lần bấm gửi tối đa CERTIFICATE_BATCH người để tránh timeout; bấm tiếp để gửi phần còn lại.
+     * - Có test_email: chỉ gửi 1 bản mẫu tới email đó, không đánh dấu đã gửi.
+     */
+    const CERTIFICATE_BATCH = 10;
+
     public function sendCertificate(Request $request)
     {
-        $conference = Conference::join('conference_types', 'conference_types.id', 'conferences.conference_type_id')->select(
-            'conference_type_name',
-            'conferences.id',
-            'conference_title',
-            'conference_title_en',
-        )
-            ->where('conferences.id', $request->conference_id)
-            ->first();
-        $mail_conference_type = $conference->conference_type_name;
-        $mail_conference_title = $conference->conference_title;
-        // $registers = Register::join('payments', 'payments.id', '=', 'registers.payment_id')
-        //     ->join('conference_fees', 'payments.conference_fee_id', '=', 'conference_fees.id')
-        //     ->select(
-        //         'registers.conference_id',
-        //         'payment_id',
-        //         'registers.id',
-        //         'register_code',
-        //         'register_name',
-        //         'register_gender',
-        //         'register_date',
-        //         'register_month',
-        //         'register_year',
-        //         'register_email',
-        //         'register_work_unit',
-        //         'register_cme_type',
-        //         'registers.created_at',
-        //         'payment_status'
-        //     )
-        //     ->where('registers.conference_id', $request->conference_id)
-        //     ->where('registers.register_cme_type', 'E_CME')
-        //     ->orderBy('registers.id', 'DESC')
-        //     ->paginate(10, ['*'], 'page', $request->current_page)->items();
+        @set_time_limit(0);
 
-        // Inter
-        // $getAllConferenceEnRegister = EnRegister::select(
-        //     'en_registers.conference_id',
-        //     'en_registers.id',
-        //     'en_register_code',
-        //     'en_register_firstname',
-        //     'en_register_lastname',
-        //     'en_register_title',
-        //     'en_register_email',
-        //     'en_registers.created_at',
-        // )
-        //     ->where('en_registers.conference_id', $request->conference_id)
-        //     ->orderBy('en_registers.id', 'DESC')
-        //     ->paginate(10, ['*'], 'page', $request->current_page)->items();
-        $getAllConferenceRegister = Register::with(['fees', 'payment', 'member'])
-            ->where('registers.conference_id', $request->conference_id)
-            ->where('registers.locale', 'vn')
+        $conference = Conference::with('conferenceType')->findOrFail($request->conference_id);
+        $conferenceType = $conference->conferenceType->conference_type_name;
+        $conferenceTitle = $conference->child_conference ? $conference->parent_title : $conference->conference_title;
+
+        // Chỉ người đăng ký TRỰC TUYẾN + E-CME (trực tiếp đã được in bản cứng)
+        $eligible = fn () => Register::where('conference_id', $conference->id)
+            ->where('locale', 'vn')
             ->where('register_cme_type', 'E_CME')
-            ->orderBy('registers.id', 'DESC')
-            ->get();
-        // dd($getAllConferenceRegister->register_code);
-        foreach ($getAllConferenceRegister as $key => $register) {
-            // Mail::to($register->member->member_email)->send(new CertificateMail($mail_conference_type, $mail_conference_title, $register->member->member_full_name, $register->member->member_gender, $register->register_code, 'vn'));
+            ->whereHas('fees', fn ($q) => $q->where('conference_fee_title', 'Trực tuyến'));
+        $baseQuery = fn () => $eligible()->with('member')->whereNotNull('certificate_no');
 
-            // Mail::to($register->en_register_email)->send(new CertificateMail($mail_conference_type, $mail_conference_title, $register->en_register_firstname . ' ' . $register->en_register_lastname, $register->en_register_title, $register->en_register_code, 'en'));
-            $this->createCertificate($register, $key);
+        $send = function ($register, $email) use ($conference, $conferenceType, $conferenceTitle) {
+            $path = $this->createCertificate($register, $register->certificate_no, $conference->conference_type_id);
+            Mail::to($email)->send(new CertificateMail(
+                $conferenceType,
+                $conferenceTitle,
+                $register->member->member_full_name,
+                $register->member->member_gender,
+                $register->register_code,
+                'vn',
+                $path
+            ));
+        };
+
+        // Gửi thử
+        if ($request->filled('test_email')) {
+            $request->validate(['test_email' => 'email']);
+            $register = $baseQuery()->orderBy('id')->first();
+            if (!$register) {
+                return Redirect()->back()->with('error', 'Chưa có đăng ký E-CME nào được gán số chứng nhận.');
+            }
+            $send($register, $request->test_email);
+            return Redirect()->back()->with('success', 'Đã gửi thử chứng nhận của ' . $register->register_code . ' tới ' . e($request->test_email));
         }
+
+        $sent = 0;
+        $errors = [];
+        foreach ($baseQuery()->whereNull('certificate_sent_at')->orderBy('id')->limit(self::CERTIFICATE_BATCH)->get() as $register) {
+            try {
+                $send($register, $register->member->member_email);
+                $register->certificate_sent_at = now();
+                $register->save();
+                $sent++;
+            } catch (\Throwable $e) {
+                report($e);
+                $errors[] = $register->register_code . ': ' . Str::limit($e->getMessage(), 120);
+            }
+        }
+
+        $remaining = $baseQuery()->whereNull('certificate_sent_at')->count();
+        $missingNo = $eligible()->whereNull('certificate_no')->count();
+
+        $message = $remaining
+            ? "Đã gửi {$sent} chứng nhận. Còn {$remaining} người chưa gửi, bấm Sent Certificate để gửi tiếp."
+            : "Đã gửi {$sent} chứng nhận. Đã gửi xong toàn bộ chứng nhận!";
+        if ($missingNo) {
+            $message .= " {$missingNo} người trực tuyến E-CME chưa có số chứng nhận (sẽ không được gửi).";
+        }
+        if ($errors) {
+            return Redirect()->back()->with('error', $message . ' Lỗi: ' . e(implode('; ', $errors)));
+        }
+        return Redirect()->back()->with('success', $message);
     }
 }

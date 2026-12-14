@@ -40,6 +40,7 @@
                 </a>
             @endif
         </td>
+        @include('pages.admin.conferenceRegister.register.vn.partials.certificate_status')
         <td>
             @if ($register->payment->payment_status == 1)
                 <span style="color: #27c24c;">@lang('conference.en.status.step1')

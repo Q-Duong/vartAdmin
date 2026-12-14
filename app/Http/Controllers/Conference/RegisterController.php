@@ -36,6 +36,10 @@ class RegisterController extends Controller
         $totalCME = Register::getAllRegisterByParamCode($conference->id, 'CE', false);
         $totalMulti = Register::getAllRegisterByParamCode($conference->id, 'PL', false);
         $totalStatus = Register::getAllRegisterAmountStatus($conference->id, 'vn');
+        $certificateStats = [
+            'total' => Register::where('conference_id', $conference->id)->whereNotNull('certificate_no')->count(),
+            'sent' => Register::where('conference_id', $conference->id)->whereNotNull('certificate_sent_at')->count(),
+        ];
 
         //Filter
         $getAllRegister = Register::getAllRegister($conference->id, 'vn');
@@ -61,7 +65,7 @@ class RegisterController extends Controller
         //     $q->where('conference_id', $conference_id);
         // })->pluck('conference_fee_title')->unique();
 
-        return view('pages.admin.conferenceRegister.register.vn.index', compact('getAllConferenceRegister', 'conference', 'totalAmount', 'totalTheory', 'totalPractice', 'totalCME', 'totalMulti', 'totalStatus', 'idFilter', 'codeFilter', 'nameFilter', 'emailFilter', 'phoneFilter', 'paymentStatusFilter'));
+        return view('pages.admin.conferenceRegister.register.vn.index', compact('getAllConferenceRegister', 'conference', 'totalAmount', 'totalTheory', 'totalPractice', 'totalCME', 'totalMulti', 'totalStatus', 'idFilter', 'codeFilter', 'nameFilter', 'emailFilter', 'phoneFilter', 'paymentStatusFilter', 'certificateStats'));
     }
 
     function str_replace_last($search, $replace, $subject)

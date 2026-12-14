@@ -167,6 +167,7 @@
                             <th>@lang('conference.en.image')</th>
                             <th>@lang('conference.en.image_card')</th>
                             <th>@lang('conference.en.transfer_image')</th>
+                            <th>Chứng nhận CME</th>
                             <th>@lang('conference.en.status.status')</th>
                             <th>@lang('conference.en.management')</th>
                         </tr>
@@ -221,6 +222,7 @@
                                     @endforeach
                                 </select>
                             </th>
+                            <th></th>
                             <th></th>
                             <th></th>
                             <th></th>
@@ -294,6 +296,7 @@
                                         </a>
                                     @endif
                                 </td>
+                                @include('pages.admin.conferenceRegister.register.vn.partials.certificate_status')
                                 <td>
                                     @if ($register->payment->payment_status == 1)
                                         <span style="color: #27c24c;">@lang('conference.en.status.step1')
@@ -366,11 +369,24 @@
             </div>
             @can('isAdmin')
                 <div class="col-md-2">
-                    <form action="{{ route('mail.certificate') }}" method="POST">
+                    <form action="{{ route('mail.certificate') }}" method="POST"
+                        onsubmit="return confirm('Gửi chứng nhận CME bản mềm cho người đăng ký trực tuyến E-CME chưa được gửi (tối đa 10 người mỗi lần bấm, mất khoảng 1–1,5 phút)?')">
                         @csrf
                         <input type="hidden" name="conference_id" value="{{ $conference->id }}">
-                        <input type="hidden" name="current_page" value="{{ $getAllConferenceRegister->currentPage() }}">
                         <button type="submit" class="primary-btn-filter">Sent Certificate</button>
+                    </form>
+                    @if ($certificateStats['total'])
+                        <div style="margin-top: 6px; font-size: 13px;">
+                            Đã gửi <b style="color: #27c24c;">{{ $certificateStats['sent'] }}</b>/{{ $certificateStats['total'] }} chứng nhận
+                        </div>
+                    @endif
+                </div>
+                <div class="col-md-3">
+                    <form action="{{ route('mail.certificate') }}" method="POST" style="display: flex; gap: 6px;">
+                        @csrf
+                        <input type="hidden" name="conference_id" value="{{ $conference->id }}">
+                        <input type="email" name="test_email" class="form-control" placeholder="Email gửi thử" required>
+                        <button type="submit" class="primary-btn-filter">Test</button>
                     </form>
                 </div>
             @endcan

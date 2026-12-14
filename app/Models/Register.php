@@ -16,6 +16,8 @@ class Register extends Model
         'register_policy',
         'more_options',
         'register_cme_type',
+        'certificate_no',
+        'certificate_sent_at',
         'locale',
         'conference_id',
         'member_id',

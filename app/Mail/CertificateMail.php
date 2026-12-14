@@ -8,7 +8,8 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
-class CertificateMail extends Mailable implements ShouldQueue
+// Gửi đồng bộ (không queue): worker trên server chạy trong ~/Vart, không phải VartAdmin.
+class CertificateMail extends Mailable
 {
     use Queueable, SerializesModels;
     protected $conference_type;
@@ -16,13 +17,14 @@ class CertificateMail extends Mailable implements ShouldQueue
     protected $title;
     protected $name;
     protected $code;
+    protected $certificatePath;
     
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct($conference_type, $conference_title, $name, $title, $code, $locale)
+    public function __construct($conference_type, $conference_title, $name, $title, $code, $locale, $certificatePath = null)
     {
         $this->conference_type = $conference_type;
         $this->conference_title = $conference_title;
@@ -30,6 +32,7 @@ class CertificateMail extends Mailable implements ShouldQueue
         $this->name = $name;
         $this->code = $code;
         $this->locale = $locale;
+        $this->certificatePath = $certificatePath;
     }
 
     /**
@@ -58,7 +61,7 @@ class CertificateMail extends Mailable implements ShouldQueue
                 $objType = 'nvart';
                 break;
         }
-        $certificatePath = storage_path('app/public/certificate/' . $this->code . '.pdf');
+        $certificatePath = $this->certificatePath ?: storage_path('app/public/certificate/' . $this->code . '.pdf');
         switch ($this->locale) {
             case ('vn'):
                 $modelContent = [

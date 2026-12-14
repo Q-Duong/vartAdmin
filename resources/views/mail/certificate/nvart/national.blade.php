@@ -31,7 +31,7 @@
         </div>
         <div>
             <h3 style="text-align: center; color: #601e89;">
-                GIẤY CHỨNG NHẬN CME HỘI NGHỊ 2025 - QUẢNG TRỊ
+                GIẤY CHỨNG NHẬN CME HỘI NGHỊ 2026 - LÀO CAI
             </h3>
         </div>
         <div style="width: 86%; margin: 50px auto;">
@@ -47,7 +47,7 @@
                     <div style="text-align: center;">
                         <br><b>"{{ $conference_title }}"</b>
                     </div>
-                    <div style="margin-top: 25px;">Vui lòng mở file đính kèm: Giấy chứng nhận Hội nghị 2025 tại Quảng Trị.</div>
+                    <div style="margin-top: 25px;">Vui lòng mở file đính kèm: Giấy chứng nhận CME (06 giờ tín chỉ) Hội nghị tổ chức tại Lào Cai, ngày 04 - 06/12/2026.</div>
                 </div>
                 <div style="margin-bottom: 25px; text-align: justify;">
                     Chúng tôi rất trân trọng sự quan tâm, tham gia và đóng góp quý báu của đại biểu cho hội nghị.
