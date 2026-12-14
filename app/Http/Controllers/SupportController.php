@@ -74,6 +74,9 @@ class SupportController extends Controller
         if ($register->conference?->conference_type_id == 3) {
             $imgLogo = ['hart' => parserImgPdf(choseLogoByConferenceType(2)), 'hrtta' => parserImgPdf(choseLogoByConferenceType(3))];
             $imgSignature = parserImgPdf(choseSignatureByConferenceType(2));
+        } elseif ($register->conference?->conference_type_id == 4) {
+            $imgLogo = parserImgPdf(choseLogoByConferenceType(1));
+            $imgSignature = parserImgPdf(choseSignatureByConferenceType(1));
         } else {
             $imgLogo = parserImgPdf(choseLogoByConferenceType($register->conference?->conference_type_id));
             $imgSignature = parserImgPdf(choseSignatureByConferenceType($register->conference?->conference_type_id));

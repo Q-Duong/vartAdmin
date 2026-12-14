@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="{{ app()->getLocale() }}">
 
@@ -49,7 +50,7 @@
 
         .title-logo {
             height: 85px;
-            width: 85px;
+            width: 95px;
             float: left;
             margin-right: 10px;
             margin-top: -25px;
@@ -60,7 +61,7 @@
             text-align: left;
             text-transform: uppercase;
             color: #ffffff;
-            font-size: 15px;
+            font-size: 14px;
             margin-top: 5px;
         }
 
@@ -149,12 +150,12 @@
         .img-signature {
             height: 100px;
             width: 180px;
-            margin-left: 60px
+            margin-left: 80px
         }
         .invitation-type{
-            position: absolute;
-            left: 0;
-            bottom: 0;
+            position: fixed;
+            bottom: -25px;
+            font-size: 11px;
         }
     </style>
 </head>
@@ -182,21 +183,22 @@
                 Chúng tôi rất vui được mời Quý đại biểu tham dự:
             </div>
             <div class="conference-title">
-                <b>Hội nghị Khoa học Quốc tế kỹ thuật Điện quang, Y học hạt nhân và Xạ trị lần thứ VIII - khu vực phía Bắc (mở rộng)</b>
+                <b>Hội nghị Khoa học kỹ thuật Điện quang, Y học hạt nhân và Xạ trị khu vực phía Bắc, lần thứ IX (mở rộng)
+</b>
             </div>
             <div class="topic"><b>Chủ đề:</b></div>
-            <div class="conference-topic"><b>"Kết Nối - Chuyển Đổi - Phát Triển Bền Vững"</div>
+            <div class="conference-topic"><b>"An toàn người bệnh trong kỷ nguyên AI"</div>
             <div class="line"></div>
             <div class="section-location">
                 <div class="content-text-sub">
-                    <span class="content-strong">Thời gian:</span> Ngày 05,06/12/2024 (Thứ Sáu và Thứ Bảy)
+                    <span class="content-strong">Thời gian:</span> Ngày 04,05/12/2026 (Thứ Sáu và Thứ Bảy)
                 </div>
                 <div class="content-text-sub">
-                    <span class="content-strong">Địa điểm tổ chức:</span> Celina Peninsula, Đường Võ Nguyên Giáp, phường Đồng Hới, tỉnh Quảng Trị (Quảng Bình cũ).
+                    <span class="content-strong">Địa điểm tổ chức:</span> Bệnh viện Đa khoa số 2 tỉnh Lào Cai (Đường Võ Nguyên Giáp, phường Cam Đường, tỉnh Lào Cai).
                 </div>
                 <div class="content-text-sub">
                     Để biết thêm thông tin và đăng ký, vui lòng truy cập website tại <a
-                        href="https://vart.vn/conference/hoi-nghi-trong-nuoc/hoi-nghi-khoa-hoc-quoc-te-ky-thuat-dien-quang-y-hoc-hat-nhan-va-xa-tri-lan-thu-viii-khu-vuc-phia-bac">https://vart.vn</a>.
+                        href="https://vart.vn">https://vart.vn</a>.
                     Sự
                     có mặt của Quý vị là niềm cổ vũ, động viên to lớn, góp phần quan trọng để tổ chức hội nghị thành
                     công.
@@ -223,8 +225,7 @@
                 <img src="{{ $imgSign }}" class="img-signature">
                 <div style="text-align: center;"><b>Ths.Phạm Nhật Yên</b></div>
             </div>
-            <div class="invitation-type"><b>TM. Ban Thường Vụ chi Hội </b>
-            </div>
+            <div class="invitation-type"><b>Type:</b> Agency</div>
         </div>
     </div>
 </body>

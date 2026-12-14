@@ -49,7 +49,7 @@
 
         .title-logo {
             height: 85px;
-            width: 85px;
+            width: 90px;
             float: left;
             margin-right: 10px;
             margin-top: -25px;
@@ -60,7 +60,7 @@
             text-align: left;
             text-transform: uppercase;
             color: #ffffff;
-            font-size: 16px;
+            font-size: 15px;
             margin-top: 5px;
         }
 
@@ -105,7 +105,7 @@
 
         .conference-title {
             text-transform: uppercase;
-            font-size: 20px;
+            font-size: 18px;
             text-align: center;
             color: #f01c1c;
             margin-bottom: 20px;
@@ -141,20 +141,9 @@
             font-weight: 700;
         }
 
-        .content-strong-white {
-            font-weight: 700;
-            color: #ffffff;
-        }
-
 
         .sub-content {
             margin-left: 40px;
-        }
-
-        .signature-block{
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
         }
 
         .img-signature {
@@ -163,19 +152,10 @@
             margin-left: 60px
         }
 
-        .img-signature-left{
-            height: 75px;
-            width: 155px;
-            margin-left: 60px
-        }
-
-        .signature-left {
-            float: left;
-            width: 40%;
-        }
-        .signature-right {
-            float: right;
-            width: 40%;
+        .invitation-type{
+            position: fixed;
+            bottom: -25px;
+            font-size: 11px;
         }
     </style>
 </head>
@@ -188,10 +168,10 @@
         <div class="content">
             <div class="block-title">
                 <img src="{{ $imgLogo }}" class="title-logo">
-                <h4 class="title-name">Chi Hội kỹ thuật xạ trị Thành phố Hồ Chí Minh</h4>
+                <h4 class="title-name">CHI HỘI KỸ THUẬT ĐIỆN QUANG VÀ Y HỌC HẠT NHÂN KHU VỰC PHÍA BẮC</h4>
             </div>
             <div>
-                <h2 class="title">THƯ MỜI </h2>
+                <h2 class="title">THƯ MỜI THAM DỰ</h2>
             </div>
             <div class="dear">
                 <b>Kính mời:</b>
@@ -203,27 +183,21 @@
                 Chúng tôi rất vui được mời Quý đại biểu tham dự:
             </div>
             <div class="conference-title">
-                <b>Hội Nghị Khoa Học Thường Niên Chi Hội Kỹ Thuật Xạ Trị Tp. Hồ Chí Minh Lần 3
-                </b>
+                <b>Hội nghị Khoa học Quốc tế kỹ thuật Điện quang, Y học hạt nhân và Xạ trị lần thứ VIII - khu vực phía Bắc (mở rộng)</b>
             </div>
             <div class="topic"><b>Chủ đề:</b></div>
-            <div class="conference-topic"><b>"Phương pháp tiếp cận đa ngành trong xạ trị và quản lý chuyển động xạ trị
-                    vùng ngực và bụng"</br></div>
+            <div class="conference-topic"><b>"An toàn người bệnh trong kỷ nguyên AI"</div>
             <div class="line"></div>
             <div class="section-location">
                 <div class="content-text-sub">
-                    <span class="content-strong">Thời gian:</span> Ngày thứ Sáu 13/03/2026 từ 13:00-17:00 (Hội thảo tiền
-                    hội nghị)</br>
-                    <span class="content-strong-white">Thời gian:</span> Ngày thứ Bảy 14/03/2026 từ 8:00-17:00 (Hội nghị
-                    chính thức)
-
+                    <span class="content-strong">Thời gian:</span> Ngày 04,05/12/2026 (Thứ Sáu và Thứ Bảy)
                 </div>
                 <div class="content-text-sub">
-                    <span class="content-strong">Địa điểm:</span> Hội trường Bệnh viện FV
+                    <span class="content-strong">Địa điểm tổ chức:</span> Bệnh viện Đa khoa số 2 tỉnh Lào Cai (Đường Võ Nguyên Giáp,
+                    phường Cam Đường, tỉnh Lào Cai)
                 </div>
                 <div class="content-text-sub">
-                    <span class="content-strong">Địa chỉ:</span> Số 06 Nguyễn Lương Bằng, Phường Tân Mỹ, TP. Hồ Chí
-                    Minh.
+                    <span class="content-strong">Welcome Dinner:</span> 18:00, Thứ 7 ngày 05/12/2026.
                 </div>
 
                 <div class="content-text-sub">
@@ -239,37 +213,21 @@
                         <b>Quý đại biểu cần thêm thông tin vui lòng liên hệ:</b>
                     </div>
                     <div class="content-text-sub">
-                        <span class="content-strong">CN. Lục Thanh Vũ, TTK hội HART</span> - ĐT: 0913.636.541.
+                        <span class="content-strong">CN. Nguyễn Cao Cường</span> - 0942.921.444 - Hỗ trợ thông tin CME.
                     </div>
                     <div class="content-text-sub">
-                        <span class="content-strong">CN. Nguyễn Trần Tấn Du, Phó CT Chi hội</span> - ĐT: 0797.819.433.
-                    </div>
-                    <div class="content-text-sub">
-                        <span class="content-strong">CN. Nguyễn Thế Ngọc, TTK Chi hội HRTTA</span> - ĐT: 0397.530.456.
+                        <span class="content-strong">CN. Nguyễn Quang Trung</span> - 0986.024.192 - Hỗ trợ thông tin HN.
                     </div>
                 </div>
             </div>
             <div class="line"></div>
-            <div class="signature-block">
-                <div class="signature-left">
-                    <div style="text-align: center;"><b>Hội Kỹ thuật Hình ảnh Y học TP. HCM</b></div>
-                    <div style="text-align: center;"><b>CHỦ TỊCH</b></div>
-                    <img src="{{ $imgSign['hart'] }}" class="img-signature-left">
-                    <div style="text-align: center;"><b>Ths.Thái Văn Lộc</b></div>
-                </div>
-                <div class="signature-right">
-                    <div style="text-align: center;"><b>TM. BAN THƯỜNG VỤ CHI HỘI<b></div>
-                    <div style="text-align: center;"><b>CHỦ TỊCH</b></div>
-                    <img src="{{ $imgSign['hrtta'] }}" class="img-signature">
-                    <div style="text-align: center;"><b>Ths. Phàng Đức Tín</b></div>
-                </div>
-            </div>
-            {{-- <div style="margin-left: 50%; margin-top: 0px;">
-                <div style="text-align: center;"><b>TM. Ban Thường Vụ Hội </b></div>
+            <div style="margin-left: 50%; margin-top: 0px;">
+                <div style="text-align: center;"><b>TM. Ban Thường Vụ chi Hội </b></div>
                 <div style="text-align: center;"><b>CHỦ TỊCH</b></div>
                 <img src="{{ $imgSign }}" class="img-signature">
-                <div style="text-align: center;"><b>Ths.Thái Văn Lộc</b></div>
-            </div> --}}
+                <div style="text-align: center;"><b>Ths.Phạm Nhật Yên</b></div>
+            </div>
+            <div class="invitation-type"><b>Type:</b> Attendees</div>
         </div>
     </div>
 </body>

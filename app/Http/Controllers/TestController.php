@@ -30,12 +30,13 @@ class TestController extends Controller
     public function vipInvitation()
     {
         $pdf = Pdf::setOptions(['isHtml5ParserEnabled' => true, 'defaultFont' => 'sans-serif'])->loadView('pages.test.invitation.vip', [
-            "title" => 'Kỹ sư',
+            // "title" => 'Kỹ sư',
+            "degree" => 'Kỹ sư',
             'fullName' => 'Huỳnh Quốc Dương',
             'unit' => 'Medicen',
             'imgBackground' => parserImgPdf('defineTemplates/backGround/main.jpg'),
-            "imgLogo" => parserImgPdf(choseLogoByConferenceType(1)),
-            "imgSign" => parserImgPdf(choseSignatureByConferenceType(1)),
+            "imgLogo" => parserImgPdf(choseLogoByConferenceType(4)),
+            "imgSign" => parserImgPdf(choseSignatureByConferenceType(4)),
         ]);
         return $pdf->stream('invitation-letter-attendees.pdf');
     }   
@@ -52,7 +53,7 @@ class TestController extends Controller
             'fullName' => 'Huỳnh Quốc Dương',
             'unit' => 'Medicen',
             'imgBackground' => parserImgPdf('defineTemplates/backGround/main.jpg'),
-            "imgLogo" => parserImgPdf(choseLogoByConferenceType(3)),
+            "imgLogo" => parserImgPdf(choseLogoByConferenceType($type)),
             "imgSign" => $imgSign,
         ]);
         return $pdf->stream('invitation-letter-attendees.pdf');
@@ -73,7 +74,7 @@ class TestController extends Controller
 
     public function Mail()
     {
-        return view('mail.report.vart.international')->with([
+        return view('mail.report.nvart.reject')->with([
             'title' => 0,
             'name' => 'Huỳnh Quốc Dương',
             'code' => 'LTCB0943705326',

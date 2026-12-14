@@ -50,9 +50,9 @@
                     </div>
                     <div style="margin-top: 25px;"><b>Hình thức tham dự:</b></div>
                     <div style="margin-top: 15px; text-align: center; color: #27c24c;"><b>PHIÊN BÁO CÁO TOÀN THỂ</b></div>
-                    <div style="margin-top: 25px;"><b>Thời gian:</b> Ngày 05,06/12/2025 (Thứ Sáu và Thứ Bảy)</div>
-                    <div style="margin-top: 15px;"><b>Địa điểm:</b> Celina Peninsula</div>
-                    <div style="margin-top: 15px;"><b>Địa chỉ:</b> Đường Võ Nguyên Giáp, phường Đồng Hới, tỉnh Quảng Trị (Quảng Bình cũ)</div>
+                    <div style="margin-top: 25px;"><b>Thời gian:</b> Ngày 04,05/12/2026 (Thứ Sáu và Thứ Bảy)</div>
+                    <div style="margin-top: 15px;"><b>Địa điểm:</b> Bệnh viện Đa khoa số 2 tỉnh Lào Cai</div>
+                    <div style="margin-top: 15px;"><b>Địa chỉ:</b> Đường Võ Nguyên Giáp, phường Cam Đường, tỉnh Lào Cai</div>
                 </div>
                 <div style="margin-bottom: 25px; text-align: justify;">
                     Quý đại biểu có thể bấm vào đường <a href="https://vart.vn/invitation"
