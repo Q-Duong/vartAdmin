@@ -1,20 +1,20 @@
-@extends('layout')
-@section('title', 'Page Note Found - ')
-@push('css')
-    <link rel="stylesheet" href="{{ versionResource('assets/css/overview.built.css') }}" type="text/css" as="style">
-@endpush
-@section('content')
-    <section class="homepage-section">
-        <main id="main" class="main" role="main" data-page-type="overview">
-            <h2 class="section-headline typography-headline">The page you’re looking for can’t be&nbsp;found.</h2>
-            <aside id="search-wrapper" role="search" data-analytics-region="search" aria-hidden="false">
+<!DOCTYPE html>
+<html lang="vi">
 
-            </aside>
-            <div class="cta-sitemap">
-                <a href="{{ Route('home') }}" class="nr-cta-primary-dark" previewlistener="true">
-                    Go to Home
-                </a>
-            </div>
-        </main>
-    </section>
-@endsection
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Không tìm thấy trang - VART</title>
+    <link rel="shortcut icon" href="{{ asset('assets/images/logo/vart-logo.png') }}">
+    <link rel="stylesheet" href="{{ asset('backend/css/bootstrap.min.css') }}">
+</head>
+
+<body>
+    <main class="container text-center" style="padding-top: 15vh">
+        <h1>Không tìm thấy trang</h1>
+        <p>Địa chỉ này không tồn tại hoặc đã được đổi.</p>
+        <a href="{{ url('/') }}" class="btn btn-primary">Về trang chủ</a>
+    </main>
+</body>
+
+</html>
