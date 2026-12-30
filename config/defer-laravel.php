@@ -10,6 +10,12 @@
  */
 
 return [
+    // Dùng defer.js có sẵn trong vendor, không tải từ cdn.jsdelivr.net.
+    // Máy chủ không ghi được cache của gói thì mỗi lần mở trang lại tải lại, mạng nghẽn là trang treo.
+    'deferjs_src' => base_path('vendor/shinsenter/defer.php/public/lib/defer_plus.min.js'),
+
+    // ---------------------------------------------------------------------------
+
     // Insert debug information inside the output HTML after optimization.
     // Debug information will contain outer HTMLs of tags before being optimized.
     // Default: false (turn off the debug information)
